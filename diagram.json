@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-pi-pico-2w",
+      "id": "pico",
+      "top": 0,
+      "left": 0,
+      "attrs": { "builder": "pico-sdk" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 159.8,
+      "left": 172.8,
+      "attrs": { "color": "white", "xray": "1", "bounce": "0" }
+    }
+  ],
+  "connections": [
+    [ "pico:GP16", "btn1:2.l", "green", [ "h0" ] ],
+    [ "btn1:1.r",  "pico:GND.8", "black", [ "v0" ] ]
+   ],
+  "dependencies": {}
+}
