@@ -9,12 +9,6 @@
 
 using namespace std;
 
-#define SERVER "http://baggage-rush.m-a-rhode.workers.dev"
-#define WOKWI_ID "CET2411-01"
-#define PLAYER_NAME "YourName"
-
-const unsigned int HEARTBEAT_INTERVAL = 30000;
-
 // ==================================================
 // BUTTON
 // ==================================================
@@ -37,7 +31,25 @@ int main()
     HTTPClient http;
     string url;
 
-    // Application code goes here
+    // Retrieve current time
+
+    url = "http://worldtime.timezone.io/api/timezone/America/New_York.txt";
+
+    cout << url << endl;
+
+    if (!http.begin(url))
+        return -1;
+
+    if (!http.GET())
+        return -1;
+
+    while (!http.available())
+    {
+        sleep_ms(10);
+    }
+
+    cout << "HTTP Status: " << http.getStatus() << endl;
+    cout << http.getString() << endl;
 
     while (true)
     {
