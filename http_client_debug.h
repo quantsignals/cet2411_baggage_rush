@@ -11,6 +11,10 @@
 #include "lwip/netif.h"
 #include "lwip/dns.h"
 
+#ifndef HTTPC_CONTENT_LEN_INVALID
+#define HTTPC_CONTENT_LEN_INVALID ((u32_t)0xFFFFFFFFUL)
+#endif
+
 // 0 = unlimited attempts (original behavior).
 #ifndef HTTP_DIAG_WIFI_ATTEMPTS
 #define HTTP_DIAG_WIFI_ATTEMPTS 3
