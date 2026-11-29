@@ -1,5 +1,6 @@
 #ifndef HTTP_CLIENT_H
 #define HTTP_CLIENT_H
+#pragma message("HTTP_CLIENT: Diagnostic Version 5.0")
 
 #include <iostream>
 #include <string>
