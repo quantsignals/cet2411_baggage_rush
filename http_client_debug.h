@@ -187,8 +187,23 @@ inline void scanWiFi(const std::string& target) {
 }
 } // namespace http_diag
 
+// Retain the configured SSID for diagnostics after the USB terminal opens.
+namespace http_diag {
+inline std::string& configuredSSID() {
+    static std::string value;
+    return value;
+}
+}
+
+#ifndef HTTP_DIAG_STARTUP_DELAY_MS
+#define HTTP_DIAG_STARTUP_DELAY_MS 15000
+#endif
+
 inline bool connectWiFi(const std::string& ssid, const std::string& password, unsigned int auth) {
-        std::cout << "[WiFi] SSID: [" << ssid << "]" << std::endl;
+    http_diag::configuredSSID() = ssid;
+    sleep_ms(HTTP_DIAG_STARTUP_DELAY_MS);
+    std::cout << "[WiFi] Diagnostic header: startup delay + scan + repeated SSID" << std::endl;
+    std::cout << "[WiFi] SSID: [" << ssid << "]" << std::endl;
     std::cout << "[WiFi] SSID length: " << ssid.length()
               << " bytes" << std::endl;
 
@@ -341,6 +356,8 @@ public:
         return true;
     }
     bool GET() {
+        std::cout << "[WiFi] Configured SSID: ["
+                  << http_diag::configuredSSID() << "]" << std::endl;
         if(!available() || host.empty()) { printf("[HTTP] GET rejected: busy or no valid URL\n"); return false; }
         int link=cyw43_tcpip_link_status(&cyw43_state,CYW43_ITF_STA);
         printf("[HTTP] WiFi link=%d (%s)\n",link,http_diag::linkName(link));
