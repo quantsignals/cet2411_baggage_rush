@@ -107,7 +107,7 @@ connected. It uses USB serial and leaves the exposed GPIO pins alone.
 The LED GPIO check reads an internal pin on the onboard wireless chip.
 
 1. Hold BOOTSEL while connecting the Pico 2 W with a USB data cable.
-   Copy *wifi_diagnostics.uf2* to the RP2350 drive. The board will restart.
+   Copy **wifi_diagnostics.uf2** to the RP2350 drive. The board will restart.
    Flashing replaces the firmware currently running on the board. Reflash
    baggage_rush.uf2 when you are ready to return to the game.
 2. Open the Pico's USB serial port. Use 115200 baud, 8N1, no flow control,
